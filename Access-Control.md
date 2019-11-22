@@ -9,6 +9,7 @@ Use Spring Security OAuth2 to implement api access control.
 * /token/eth/popular
 * /token/eth/token_name
 * /token/eth/img
+TODO: we might permit more apis for app upgrade.
 
 #### oauth
 * 1 resource server: resource-id=makkii
