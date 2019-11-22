@@ -11,7 +11,7 @@ Below apis don't require oauth2 authentication and authorization:
 * /token/eth/img
 
 
-All server resources are in one resource server whose resource id is 'makkii'. No scopes are divided in this resource.
+Currently, all server resources are in one resource server whose resource id is 'makkii'. No scopes are divided in this resource.
 
 
 Two mongodb collections are related:
@@ -25,7 +25,7 @@ Two client and one user is initialized in mongodb:
 	"resourceIds" : ["makkii"],
 	"clientSecret" : "",
 	"scope" : ["makkii"],
-	"authorizedGrantTypes" : ["client_credentials","refresh_token"],
+	"authorizedGrantTypes" : ["client_credentials"],
 	"webServerRedirectUri" : [ ],
 	"authoritiesSet" : ["ROLE_MAKKII"],
 	"accessTokenValidity" : 100000000,
