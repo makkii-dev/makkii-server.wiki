@@ -1,6 +1,6 @@
 Use Spring Security OAuth2 to implement api access control.
 
-Below apis don't require oauth2 authentication and authorization:
+#### Unrestricted apis
 * /oauth/**
 * /pokket/**
 * /token/aion
@@ -10,15 +10,12 @@ Below apis don't require oauth2 authentication and authorization:
 * /token/eth/token_name
 * /token/eth/img
 
-
-Currently, all server resources are in one resource server whose resource id is 'makkii'. No scopes are divided in this resource.
-
-
-Two mongodb collections are related:
-* oAuthClientDetails: store oauth client.
-* user: store user.
-
-Two client and one user is initialized in mongodb:
+#### oauth
+* 1 resource server: resource-id=makkii
+* 2 clients and 1 user is initialized.
+    - makkii is client for makkii wallet. access token expiration time is 30 days
+    - dashboard is client for dashboard website. access token expiration time is 10 day, refresh token expiration time is 90 days.
+    - admin user
 ```
 {
 	"clientId" : "makkii",
@@ -28,8 +25,7 @@ Two client and one user is initialized in mongodb:
 	"authorizedGrantTypes" : ["client_credentials"],
 	"webServerRedirectUri" : [ ],
 	"authoritiesSet" : ["ROLE_MAKKII"],
-	"accessTokenValidity" : 100000000,
-	"refreshTokenValidity" : 100000000,
+	"accessTokenValidity" : 30 * 24 * 60 * 60,
 	"autoapprove" : ["true"]
 }
 {
@@ -40,8 +36,8 @@ Two client and one user is initialized in mongodb:
 	"authorizedGrantTypes" : ["password","refresh_token"],
 	"webServerRedirectUri" : [ ],
 	"authoritiesSet" : [ ],
-	"accessTokenValidity" : 100000000,
-	"refreshTokenValidity" : 100000000,
+	"accessTokenValidity" : 10 * 24 * 60 * 60,
+	"refreshTokenValidity" : 90 * 24 * 60 * 60,
 	"autoapprove" : ["true"]
 }
 {
@@ -50,8 +46,6 @@ Two client and one user is initialized in mongodb:
 	"roles" : [{"name" : "ROLE_ADMIN"}],
 }
 ```
-* makkii client is for makkii wallet
-* dashboard client is for dashboard website
 
 
  
